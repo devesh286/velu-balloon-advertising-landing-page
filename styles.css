@@ -24,8 +24,8 @@
 
   /* Layout */
   --max-width: 1140px;
-  --section-pad-y: 6rem;
-  --section-pad-x: 1.5rem;
+  --section-pad-y: 4rem;
+  --section-pad-x: 1rem;
 
   /* Transitions */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -704,7 +704,8 @@ p {
   background: rgba(255, 255, 255, 0.05);
   color: var(--cloud-white);
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 16px; /* Prevents iOS auto-zoom */
+  min-height: 44px;
   resize: vertical;
 }
 
@@ -732,6 +733,8 @@ p {
   text-transform: uppercase;
   padding: 0.85rem 1.75rem;
   border-radius: 4px;
+  min-height: 48px;
+  justify-content: center;
   transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
 }
 
@@ -1185,7 +1188,7 @@ p {
 }
 
 .gallery-grid--full {
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 1.25rem;
   margin-top: 2rem;
 }
@@ -1653,6 +1656,10 @@ section {
    RESPONSIVE — TABLET (768px+)
    ======================== */
 @media (min-width: 768px) {
+  :root {
+    --section-pad-y: 6rem;
+    --section-pad-x: 1.5rem;
+  }
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
   }
